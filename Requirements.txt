@@ -1,0 +1,84 @@
+Requirements for AES Implementation
+1. Hardware Requirements
+
+A computer/laptop with at least:
+
+Processor: Dual-core (Intel/AMD) or above
+
+RAM: 2 GB minimum (4 GB+ recommended)
+
+Storage: At least 200 MB free for Python and libraries
+
+2. Software Requirements
+
+Operating System: Windows / Linux / macOS
+
+Python: Version 3.8 or higher
+
+Libraries (any one depending on implementation):
+
+cryptography
+ → pip install cryptography
+
+OR PyCryptodome
+ → pip install pycryptodome
+
+IDE/Text Editor:
+
+VS Code / PyCharm / Jupyter Notebook / IDLE
+
+3. AES Cryptography Requirements
+
+Plaintext: The message/data you want to encrypt
+
+Secret Key:
+
+Must be 16 bytes (128-bit), 24 bytes (192-bit), or 32 bytes (256-bit)
+
+Block Size: AES uses a 128-bit (16-byte) block size
+
+Mode of Operation (required to handle multiple blocks & security):
+
+ECB (Electronic Code Book) → not recommended for security
+
+CBC (Cipher Block Chaining)
+
+CFB (Cipher Feedback)
+
+OFB (Output Feedback)
+
+GCM (Galois Counter Mode) → provides confidentiality + authentication
+
+Initialization Vector (IV):
+
+Required for CBC/CFB/OFB/GCM
+
+Must be 16 bytes and unique for each encryption
+
+4. Functional Requirements
+
+Input: Plaintext + Secret Key (and IV if required)
+
+Processing:
+
+Key expansion (AES round keys)
+
+SubBytes, ShiftRows, MixColumns, AddRoundKey operations
+
+Multiple rounds (10/12/14 based on key size)
+
+Output:
+
+Ciphertext (encrypted message, usually in Hex/Base64 format)
+
+Decrypted text (should match original plaintext)
+
+5. Security Requirements
+
+Strong random key/IV generation
+
+Proper padding scheme (PKCS7) to handle data not a multiple of 16 bytes
+
+Avoid using ECB mode (since it leaks patterns)
+
+Use GCM mode if authentication (integrity) is required
